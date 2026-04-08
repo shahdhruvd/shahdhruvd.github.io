@@ -1,0 +1,53 @@
+===================================================
+  ONE-TIME GITHUB SETUP GUIDE
+  (Do this once — then just use PUBLISH.bat)
+===================================================
+
+BEFORE YOU START — you need:
+  ✓ Git installed → https://git-scm.com/download/win
+  ✓ Your GitHub username: shahdhruvd
+  ✓ Your GitHub Pages repo is named: shahdhruvd.github.io
+
+---------------------------------------------------
+STEP 1 — Open a terminal IN this folder
+---------------------------------------------------
+  Option A: In File Explorer, click the address bar,
+            type "cmd", press Enter.
+
+  Option B: Right-click inside the folder →
+            "Open in Terminal" or "Git Bash Here"
+
+---------------------------------------------------
+STEP 2 — Run these commands ONE BY ONE
+         (replace YOUR-USERNAME with your actual
+          GitHub username)
+---------------------------------------------------
+
+  git init
+  git add .
+  git commit -m "Initial resume website"
+  git branch -M main
+  git remote add origin https://github.com/shahdhruvd/shahdhruvd.github.io.git
+  git push -u origin main
+
+---------------------------------------------------
+STEP 3 — Enable GitHub Pages (if not already on)
+---------------------------------------------------
+  1. Go to your repo on GitHub.com
+  2. Click Settings → Pages (left sidebar)
+  3. Under "Source" select: Deploy from branch
+  4. Branch: main  /  Folder: / (root)
+  5. Click Save
+
+  Your site will be live at:
+  https://shahdhruvd.github.io
+  (takes ~1-2 minutes the first time)
+
+---------------------------------------------------
+AFTER SETUP — Publishing future updates
+---------------------------------------------------
+  Just double-click PUBLISH.bat after any session
+  with Claude and your live website updates
+  automatically within ~30 seconds!
+
+===================================================
