@@ -6,16 +6,16 @@
   <title>Dhruv Shah — Robotics Engineer</title>
   <style>
     :root {
-      --bg:      #090d14;
-      --bg2:     #0e1420;
-      --bg3:     #131b2a;
-      --accent:  #00d4ff;
-      --accent2: #7b5ea7;
-      --text:    #e2e8f0;
-      --muted:   #8892a4;
-      --border:  rgba(0,212,255,.15);
-      --card:    rgba(14,20,32,.85);
-      --glow:    0 0 24px rgba(0,212,255,.25);
+      --bg:      #0d1b2e;
+      --bg2:     #112240;
+      --bg3:     #1a2f50;
+      --accent:  #38bdf8;
+      --accent2: #a78bfa;
+      --text:    #f0f4f8;
+      --muted:   #94a3b8;
+      --border:  rgba(56,189,248,.2);
+      --card:    rgba(17,34,64,.7);
+      --glow:    0 0 28px rgba(56,189,248,.3);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -27,24 +27,40 @@
       overflow-x: hidden;
     }
 
-    /* ── Canvas ── */
-    #bg-canvas {
-      position: fixed; top: 0; left: 0;
-      width: 100%; height: 100%;
-      z-index: 0; pointer-events: none; opacity: .35;
+    /* ── CSS particle background ── */
+    #bg-canvas { display: none; }
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 15% 40%, rgba(56,189,248,.13) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 15%, rgba(167,139,250,.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 65% 85%, rgba(56,189,248,.10) 0%, transparent 50%);
+    }
+    .dot-grid {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(56,189,248,.25) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
     }
 
     /* ── Nav ── */
     .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(9,13,20,.88);
-      backdrop-filter: blur(14px);
+      background: rgba(13,27,46,.92);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       padding: 14px 0;
     }
     nav .container { display: flex; align-items: center; justify-content: space-between; }
-    .nav-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: 2px; color: var(--accent); text-decoration: none; text-transform: uppercase; }
+    .nav-logo {
+      font-size: 1rem; font-weight: 800; color: var(--text);
+      text-decoration: none; letter-spacing: .3px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo span { color: var(--accent); }
     .nav-links { display: flex; gap: 28px; list-style: none; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: .82rem; letter-spacing: 1px; text-transform: uppercase; transition: color .2s; }
     .nav-links a:hover { color: var(--accent); }
@@ -64,18 +80,21 @@
       object-fit: cover;
       display: block;
     }
-    .hero-photo-placeholder {
-      width: 220px; height: 220px;
+    #photoWrap {
+      width: 220px; height: 220px; flex-shrink: 0;
       border-radius: 50%;
       border: 3px solid var(--accent);
-      box-shadow: 0 0 40px rgba(0,212,255,.3);
+      box-shadow: 0 0 40px rgba(0,212,255,.3), 0 0 80px rgba(0,212,255,.1);
+      overflow: hidden;
       background: var(--bg3);
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      color: var(--muted); font-size: .75rem;
-      text-align: center; gap: 8px;
+      display: flex; align-items: center; justify-content: center;
     }
-    .hero-photo-placeholder svg { width: 52px; height: 52px; opacity: .4; }
+    #profilePhoto { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-initials {
+      font-size: 3.5rem; font-weight: 800; letter-spacing: -2px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
 
     .hero-tag {
       display: inline-block;
@@ -282,8 +301,10 @@
     .footer-links { display: flex; gap: 20px; justify-content: center; margin-bottom: 12px; }
 
     /* ── Fade-up ── */
-    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity .55s ease, transform .55s ease; }
     .fade-up.visible { opacity: 1; transform: translateY(0); }
+    /* Fallback: show everything if JS is slow */
+    @media (prefers-reduced-motion: reduce) { .fade-up { opacity: 1; transform: none; } }
 
     @media (max-width: 768px) {
       .hero-layout { flex-direction: column-reverse; text-align: center; }
@@ -299,11 +320,12 @@
 <body>
 
 <canvas id="bg-canvas"></canvas>
+<div class="dot-grid"></div>
 
 <!-- Nav -->
 <nav>
   <div class="container">
-    <a class="nav-logo" href="#">DS</a>
+    <a class="nav-logo" href="#">Dhruv <span>Shah</span></a>
     <ul class="nav-links">
       <li><a href="#skills">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -372,15 +394,8 @@
       </div>
 
       <!-- Profile photo -->
-      <div class="hero-photo-wrap fade-up">
-        <img src="photo.jpg" alt="Dhruv Shah" class="hero-photo"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-        <div class="hero-photo-placeholder" style="display:none;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
-          </svg>
-          <span>Add photo.jpg<br/>to your folder</span>
-        </div>
+      <div class="hero-photo-wrap fade-up" id="photoWrap">
+        <img src="photo.jpg" alt="Dhruv Shah" class="hero-photo" id="profilePhoto" />
       </div>
     </div>
   </div>
@@ -681,101 +696,74 @@
 </footer>
 
 <script>
-/* ── Animated circuit canvas ── */
-(function(){
-  const canvas = document.getElementById('bg-canvas');
-  const ctx = canvas.getContext('2d');
-  let W, H, nodes=[], edges=[], particles=[];
-  function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
-  function initNodes(){
-    nodes=[];
-    for(let i=0;i<60;i++) nodes.push({x:Math.random()*W, y:Math.random()*H});
-    edges=[];
-    for(let i=0;i<nodes.length;i++)
-      for(let j=i+1;j<nodes.length;j++){
-        const d=Math.hypot(nodes[i].x-nodes[j].x, nodes[i].y-nodes[j].y);
-        if(d<180) edges.push([i,j,d]);
-      }
-  }
-  function initParticles(){
-    particles=[];
-    for(let k=0;k<25;k++){
-      if(!edges.length) break;
-      const edge=edges[Math.floor(Math.random()*edges.length)];
-      particles.push({edge, t:Math.random(), dir:Math.random()>.5?1:-1, speed:.002+Math.random()*.003});
-    }
-  }
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    edges.forEach(([i,j,d])=>{
-      ctx.beginPath(); ctx.moveTo(nodes[i].x,nodes[i].y); ctx.lineTo(nodes[j].x,nodes[j].y);
-      ctx.strokeStyle=`rgba(0,212,255,${(1-d/180)*.25})`; ctx.lineWidth=.8; ctx.stroke();
-    });
-    nodes.forEach(n=>{ ctx.beginPath(); ctx.arc(n.x,n.y,2.5,0,Math.PI*2); ctx.fillStyle='rgba(0,212,255,.5)'; ctx.fill(); });
-    particles.forEach(p=>{
-      p.t+=p.speed*p.dir;
-      if(p.t>1||p.t<0){ p.dir*=-1; p.t=Math.max(0,Math.min(1,p.t)); }
-      const [i,j]=p.edge;
-      const x=nodes[i].x+(nodes[j].x-nodes[i].x)*p.t;
-      const y=nodes[i].y+(nodes[j].y-nodes[i].y)*p.t;
-      ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2);
-      ctx.fillStyle='rgba(0,212,255,.95)'; ctx.shadowColor='#00d4ff'; ctx.shadowBlur=8; ctx.fill(); ctx.shadowBlur=0;
-    });
-    requestAnimationFrame(draw);
-  }
-  window.addEventListener('resize',()=>{ resize(); initNodes(); initParticles(); });
-  resize(); initNodes(); initParticles(); draw();
-})();
+/* ── Profile photo fallback → show initials ── */
+const profilePhoto = document.getElementById('profilePhoto');
+const photoWrap    = document.getElementById('photoWrap');
+profilePhoto.onerror = function() {
+  photoWrap.innerHTML = '<div class="photo-initials">DS</div>';
+};
 
-/* ── Scroll fade-up ── */
-const observer = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
-}, {threshold:.1});
-document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+/* ── Fade-up on scroll (rootMargin gives early trigger) ── */
+const fadeObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
 
-/* ── Skill bars on scroll ── */
-const barObserver = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.querySelectorAll('.skill-bar-fill').forEach(bar=>{
+/* ── Make hero content immediately visible (already in view) ── */
+document.querySelectorAll('#hero .fade-up').forEach(el => el.classList.add('visible'));
+
+/* ── Skill bars animate in on scroll ── */
+const barObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
         bar.style.width = bar.dataset.width + '%';
       });
+      barObserver.unobserve(e.target);
     }
   });
-}, {threshold:.3});
-document.querySelectorAll('.skill-card').forEach(c=>barObserver.observe(c));
+}, { threshold: 0.2 });
+document.querySelectorAll('.skill-card').forEach(c => barObserver.observe(c));
 
 /* ── Animated counters ── */
-function animateCounter(el){
+function animateCounter(el) {
+  if (el.dataset.animated) return;
+  el.dataset.animated = '1';
   const target = +el.dataset.target;
   let current = 0;
   const step = target / 40;
-  const timer = setInterval(()=>{
+  const timer = setInterval(() => {
     current = Math.min(current + step, target);
     el.textContent = Math.floor(current) + '+';
-    if(current >= target) clearInterval(timer);
+    if (current >= target) clearInterval(timer);
   }, 35);
 }
-const counterObserver = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
       e.target.querySelectorAll('[data-target]').forEach(animateCounter);
       counterObserver.unobserve(e.target);
     }
   });
-}, {threshold:.5});
-document.querySelectorAll('.stats-row').forEach(r=>counterObserver.observe(r));
+}, { threshold: 0.1 });
+document.querySelectorAll('.stats-row').forEach(r => counterObserver.observe(r));
+/* Fire for elements already in view on load */
+setTimeout(() => {
+  document.querySelectorAll('.stats-row').forEach(r => {
+    const rect = r.getBoundingClientRect();
+    if (rect.top < window.innerHeight) r.querySelectorAll('[data-target]').forEach(animateCounter);
+  });
+}, 300);
 
-/* ── Contact form (mailto fallback) ── */
-document.getElementById('contactForm').addEventListener('submit', function(e){
+/* ── Contact form (opens email client) ── */
+document.getElementById('contactForm').addEventListener('submit', function(e) {
   e.preventDefault();
-  const inputs = this.querySelectorAll('input, textarea');
+  const inputs  = this.querySelectorAll('input, textarea');
   const name    = inputs[0].value;
   const email   = inputs[1].value;
   const subject = inputs[2].value || 'Message from portfolio';
   const message = inputs[3].value;
-  const mailto  = `mailto:shahdhruv77@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('From: '+name+' ('+email+')\n\n'+message)}`;
-  window.location.href = mailto;
+  window.location.href = `mailto:shahdhruv77@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message)}`;
   document.getElementById('formSuccess').style.display = 'block';
   this.reset();
 });
